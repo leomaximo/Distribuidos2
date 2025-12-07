@@ -1,0 +1,34 @@
+syntax = "proto3";
+package iot;
+
+// Mensagem principal que encapsula tudo
+message Mensagem {
+  string id_origem = 1;      // Ex: "radar_01", "semaforo_centro"
+  string tipo_mensagem = 2;  // "REGISTRO", "DADOS", "COMANDO"
+  
+  oneof payload {
+    InfoRegistro registro = 3;
+    DadosSensor dados = 4;
+    Comando comando = 5;
+  }
+}
+
+// Usado para Descoberta (Multicast)
+message InfoRegistro {
+  string ip = 1;       
+  int32 porta = 2;     // Porta TCP onde o dispositivo ouve comandos
+  string tipo_dispositivo = 3; // "ATUADOR", "SENSOR", "MISTO"
+}
+
+// Usado para envio de leituras (UDP)
+message DadosSensor {
+  float valor = 1;     
+  string unidade = 2;  
+  string tipo_leitura = 3; // "VELOCIDADE", "CO2"
+}
+
+// Usado para controle (TCP)
+message Comando {
+  string acao = 1;     // Ex: "MUDAR_COR"
+  string param = 2;    // Ex: "VERDE"
+}
